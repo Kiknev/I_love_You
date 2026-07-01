@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff3f1" />
+    <title>Лера, прости меня</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=Marck+Script&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <div class="audio-dock" aria-label="Музыка">
+      <button class="icon-button" id="musicToggle" type="button" aria-label="Включить музыку">
+        <span id="musicIcon">▶</span>
+      </button>
+      <div class="audio-dock__copy">
+        <strong>наша песня</strong>
+        <span id="musicStatus">ждет своего момента</span>
+      </div>
+      <audio id="song" preload="none" data-src="./assets/music/our-song.mp3"></audio>
+    </div>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero__visual" data-tilt>
+          <figure class="polaroid polaroid--main">
+            <img src="./assets/photos/photo-1.svg" alt="Наш момент 1" />
+            <figcaption>первый повод улыбнуться</figcaption>
+          </figure>
+          <figure class="polaroid polaroid--left">
+            <img src="./assets/photos/photo-2.svg" alt="Наш момент 2" />
+            <figcaption>теплый кадр</figcaption>
+          </figure>
+          <figure class="polaroid polaroid--right">
+            <img src="./assets/photos/photo-3.svg" alt="Наш момент 3" />
+            <figcaption>то, что хочется беречь</figcaption>
+          </figure>
+          <div class="vinyl" aria-hidden="true">
+            <span></span>
+          </div>
+        </div>
+
+        <div class="hero__copy reveal">
+          <p class="kicker">Лера, это для тебя</p>
+          <h1>Прости меня</h1>
+          <p class="lead">
+            Я хотел сделать не просто сообщение, а маленькое место, где можно спокойно сказать:
+            мне правда жаль, ты мне очень дорога, и я хочу быть бережнее к тебе.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--dark" href="#letter">открыть письмо</a>
+            <button class="button button--light" id="magicButton" type="button">запустить сердечки</button>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#letter" aria-label="Перейти ниже">
+          <span></span>
+        </a>
+      </section>
+
+      <section class="letter section-pad" id="letter">
+        <div class="section-heading reveal">
+          <p class="kicker">честно и без защиты</p>
+          <h2>Я хочу, чтобы ты это услышала</h2>
+        </div>
+
+        <article class="letter-paper reveal">
+          <p class="dear">Лера,</p>
+          <p>
+            я понимаю, что одно красивое оформление не исправляет ситуацию само по себе.
+            Но я хочу начать с главного: мне жаль, что я сделал тебе больно или заставил
+            почувствовать себя неважной.
+          </p>
+          <p>
+            Ты не заслуживаешь холодности, резких слов и моментов, где тебе приходится
+            угадывать, дорога ли ты мне. Дорога. Очень. И ОЧЕНЬ боюсь тебя потерять!!! И я хочу показывать это
+            не только тогда, когда все хорошо, а особенно тогда, когда между нами непросто.
+          </p>
+          <p>
+            Я и вправду дорожу тобой я пишу этот текст у меня уже глаза печут, я уже слишком много за ноутом сижу, но мне всеравно я хочу избавиться от тяжести в душе
+            пока я знаю что ты обиженная я не успокоюсь, никогда бо я и вправду люблю тебя и дорожу тобой очень и очень сильно.
+          </p>
+          <p class="signature">Я скучаю и хочу помириться.</p>
+        </article>
+      </section>
+
+      <section class="memories section-pad" aria-labelledby="memories-title">
+        <div class="section-heading reveal">
+          <p class="kicker">наши моменты</p>
+          <h2 id="memories-title">То, ради чего хочется становиться лучше</h2>
+        </div>
+
+        <div class="memory-grid">
+          <button class="memory-tile reveal" type="button" data-photo="./assets/photos/photo-1.svg" data-caption="Тот самый день">
+            <img src="./assets/photos/photo-1.svg" alt="Тот самый день" />
+            <span>тот самый день</span>
+          </button>
+          <button class="memory-tile reveal" type="button" data-photo="./assets/photos/photo-2.svg" data-caption="Где мы смеемся">
+            <img src="./assets/photos/photo-2.svg" alt="Где мы смеемся" />
+            <span>где мы смеемся</span>
+          </button>
+          <button class="memory-tile memory-tile--wide reveal" type="button" data-photo="./assets/photos/photo-3.svg" data-caption="Любимый момент">
+            <img src="./assets/photos/photo-3.svg" alt="Любимый момент" />
+            <span>Артем безрукий, хихихи</span>
+          </button>
+          <button class="memory-tile reveal" type="button" data-photo="./assets/photos/photo-4.svg" data-caption="Наше маленькое счастье">
+            <img src="./assets/photos/photo-4.svg" alt="Наше маленькое счастье" />
+            <span>любимый момент</span>
+          </button>
+          <button class="memory-tile reveal" type="button" data-photo="./assets/photos/photo-5.svg" data-caption="Еще одна причина улыбнуться">
+            <img src="./assets/photos/photo-5.svg" alt="Еще одна причина улыбнуться" />
+            <span>еще одна причина улыбнуться</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="music section-pad" aria-labelledby="music-title">
+        <div class="music__copy reveal">
+          <p class="kicker">саундтрек</p>
+          <h2 id="music-title">Песня, которая будет играть именно для тебя</h2>
+          <p>
+           Этот трек мы любим особенно
+          </p>
+        </div>
+
+        <div class="record-player reveal">
+          <div class="record" aria-hidden="true">
+            <span></span>
+          </div>
+          <div class="record-player__copy">
+            <strong>наша музыка</strong>
+            <span id="playerLine">тихий режим, пока песня не включена</span>
+          </div>
+          <button class="button button--dark" id="playerButton" type="button">включить</button>
+        </div>
+      </section>
+
+      <section class="promises section-pad" aria-labelledby="promises-title">
+        <div class="section-heading reveal">
+          <p class="kicker">не просто красиво</p>
+          <h2 id="promises-title">Что я хочу делать иначе</h2>
+        </div>
+
+        <div class="promise-grid">
+          <button class="promise-card reveal" type="button">
+            <strong>Слышать</strong>
+            <span>слушать тебя внимательнее, не перебивать и не спорить ради спора</span>
+          </button>
+          <button class="promise-card reveal" type="button">
+            <strong>Беречь</strong>
+            <span>быть мягче в словах, особенно когда нам обоим тяжело</span>
+          </button>
+          <button class="promise-card reveal" type="button">
+            <strong>Говорить</strong>
+            <span>объяснять, что чувствую, а не закрываться и не исчезать</span>
+          </button>
+          <button class="promise-card reveal" type="button">
+            <strong>Доказывать</strong>
+            <span>показывать поступками, что ты для меня правда важна</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="finale section-pad">
+        <div class="finale__inner reveal">
+          <p class="script">Лера</p>
+          <h2>я очень хочу помириться</h2>
+          <p>
+            Я рядом, я скучаю, я люблю тебя,
+            и я правда хочу сделать лучше.
+          </p>
+          <button class="heart-button" id="finalButton" type="button">
+            отправить сердечки
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox__close" type="button" aria-label="Закрыть">×</button>
+      <img src="" alt="" />
+      <p></p>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
